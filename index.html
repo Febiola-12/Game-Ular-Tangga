@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ular Tangga Peluang — Game Edukasi Matematika Interaktif</title>
+  <style>
+    :root {
+      --teal-dark: #0f766e;
+      --teal-main: #14b8a6;
+      --teal-light: #ccfbf1;
+      --sky-dark: #0369a1;
+      --sky-main: #0ea5e9;
+      --sky-light: #e0f2fe;
+      --amber-main: #f59e0b;
+      --amber-light: #fef3c7;
+      --orange-main: #f97316;
+      --rose-main: #e11d48;
+      --rose-light: #ffe4e6;
+      --emerald-main: #10b981;
+      --emerald-light: #d1fae5;
+      --slate-900: #0f172a;
+      --slate-700: #334155;
+      --slate-500: #64748b;
+      --slate-200: #e2e8f0;
+      --bg-page: #f0f9ff;
+      --card-bg: #ffffff;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 25px rgba(14, 165, 233, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: linear-gradient(135deg, #f0fdfa 0%, #e0f2fe 55%, #fefce8 100%);
+      color: var(--slate-900);
+      min-height: 100vh;
+      line-height: 1.55;
+    }
+
+    /* Header & Navigasi */
+    .topbar {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid #bae6fd;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--teal-main), var(--sky-main));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      letter-spacing: -0.01em;
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      color: var(--slate-500);
+      font-weight: 500;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      border: 2px solid transparent;
+      background: #f1f5f9;
+      color: var(--slate-700);
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 9px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      background: var(--sky-light);
+      color: var(--sky-dark);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--teal-dark), var(--sky-dark));
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    .tab-btn.finish-tab {
+      background: var(--amber-light);
+      color: #b45309;
+      border-color: #fde68a;
+    }
+
+    .tab-btn.finish-tab.active {
+      background: linear-gradient(135deg, var(--orange-main), var(--amber-main));
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Container Utama */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 22px 18px 48px;
+    }
+
+    .tab-panel {
+      display: none;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Kartu Umum */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-lg);
+      border: 1.5px solid #e0f2fe;
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px dashed #e2e8f0;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Hero Materi */
+    .hero-banner {
+      background: linear-gradient(120deg, #0f766e 0%, #0284c7 65%, #0ea5e9 100%);
+      color: #ffffff;
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      margin-bottom: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 12px 28px rgba(2, 132, 199, 0.22);
+    }
+
+    .hero-text {
+      max-width: 680px;
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.55rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .hero-banner p {
+      font-size: 0.94rem;
+      opacity: 0.95;
+    }
+
+    .btn-primary-cta {
+      background: linear-gradient(135deg, #fbbf24, #f97316);
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(249, 115, 22, 0.35);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-primary-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.45);
+    }
+
+    /* Grid Tujuan & Contoh */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .goal-item {
+      background: #f0fdfa;
+      border: 1.5px solid #99f6e4;
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .goal-num {
+      background: var(--teal-main);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.8rem;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    /* Tabel Rumus */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1.5px solid #bae6fd;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: #e0f2fe;
+      color: var(--sky-dark);
+      text-align: left;
+      padding: 12px 14px;
+      font-weight: 800;
+    }
+
+    td {
+      padding: 11px 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fafc;
+    }
+
+    .formula-chip {
+      display: inline-block;
+      background: var(--amber-light);
+      color: #92400e;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-family: "Courier New", Courier, monospace;
+      font-size: 0.92rem;
+    }
+
+    .example-box {
+      background: #f8fafc;
+      border: 1.5px solid #cbd5e1;
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+
+    .example-badge {
+      display: inline-block;
+      background: var(--sky-light);
+      color: var(--sky-dark);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .example-box ol {
+      margin-left: 18px;
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: var(--slate-700);
+    }
+
+    .misconception-box {
+      background: #fff1f2;
+      border: 1.5px solid #fecdd3;
+      border-radius: var(--radius-md);
+      padding: 15px;
+    }
+
+    .misconception-box h4 {
+      color: var(--rose-main);
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+    }
+
+    .misconception-box ul {
+      margin-left: 18px;
+      font-size: 0.88rem;
+      color: #881337;
+    }
+
+    /* ========================================= */
+    /* TAB 2: PAPAN GAME ULAR TANGGA PELUANG     */
+    /* ========================================= */
+    .game-layout {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .game-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Status Bar Real-Time */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-pill {
+      background: #ffffff;
+      border: 1.5px solid #bae6fd;
+      border-radius: 14px;
+      padding: 10px 12px;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--slate-500);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      margin-top: 2px;
+    }
+
+    /* Wrapper Papan 5x4 */
+    .board-wrapper {
+      position: relative;
+      background: #ffffff;
+      border: 3px solid #38bdf8;
+      border-radius: 20px;
+      padding: 12px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .board-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(4, 1fr);
+      gap: 8px;
+      position: relative;
+    }
+
+    .board-cell {
+      aspect-ratio: 1 / 0.92;
+      min-height: 74px;
+      border-radius: 14px;
+      padding: 7px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 2px solid transparent;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+    }
+
+    .cell-even {
+      background: #f0fdfa;
+      border-color: #99f6e4;
+    }
+
+    .cell-odd {
+      background: #e0f2fe;
+      border-color: #bae6fd;
+    }
+
+    .cell-start {
+      background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+      border-color: #10b981;
+    }
+
+    .cell-finish {
+      background: linear-gradient(135deg, #fef3c7, #fde68a);
+      border-color: #f59e0b;
+    }
+
+    .cell-ladder {
+      background: linear-gradient(135deg, #ecfdf5, #d1fae5);
+      border-color: #34d399;
+    }
+
+    .cell-snake {
+      background: linear-gradient(135deg, #fff1f2, #ffe4e6);
+      border-color: #fb7185;
+    }
+
+    .cell-current {
+      box-shadow: 0 0 0 3px #f59e0b, 0 8px 18px rgba(245, 158, 11, 0.35);
+      transform: scale(1.03);
+      z-index: 4;
+    }
+
+    .cell-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--slate-700);
+    }
+
+    .cell-tag {
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 6px;
+      line-height: 1.1;
+    }
+
+    .tag-ladder {
+      background: #10b981;
+      color: #ffffff;
+    }
+
+    .tag-snake {
+      background: #e11d48;
+      color: #ffffff;
+    }
+
+    .tag-goal {
+      background: #f59e0b;
+      color: #ffffff;
+    }
+
+    .cell-icon {
+      font-size: 1.05rem;
+      text-align: center;
+      opacity: 0.9;
+    }
+
+    /* Overlay SVG Garis Ular & Tangga */
+    .board-svg-overlay {
+      position: absolute;
+      inset: 12px;
+      width: calc(100% - 24px);
+      height: calc(100% - 24px);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Pion Pemain Animatif */
+    .player-pawn {
+      position: absolute;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f97316, #f59e0b);
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(234, 88, 12, 0.55);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      z-index: 6;
+      transform: translate(-50%, -50%);
+      transition: left 0.45s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+
+    .board-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--slate-700);
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 600;
+    }
+
+    /* Kontrol Dadu & Panel Soal */
+    .dice-panel {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+      border: 2px solid #7dd3fc;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .dice-box {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 3px solid var(--sky-main);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--sky-dark);
+      box-shadow: 0 6px 14px rgba(14, 165, 233, 0.2);
+      flex-shrink: 0;
+    }
+
+    .dice-box.rolling {
+      animation: diceShake 0.45s ease-in-out;
+    }
+
+    @keyframes diceShake {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.12); }
+      50% { transform: rotate(18deg) scale(1.12); }
+      75% { transform: rotate(-10deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+
+    .btn-roll {
+      background: linear-gradient(135deg, var(--teal-main), var(--sky-main));
+      color: #ffffff;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(14, 165, 233, 0.3);
+      transition: all 0.2s ease;
+    }
+
+    .btn-roll:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.05);
+    }
+
+    .btn-roll:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Kartu Soal Aktif */
+    .quiz-card {
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .quiz-card.active-question {
+      border-color: var(--amber-main);
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.15);
+    }
+
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .quiz-badge {
+      background: var(--amber-light);
+      color: #b45309;
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .quiz-question {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--slate-900);
+      margin-bottom: 14px;
+    }
+
+    .options-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 520px) {
+      .options-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .opt-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      color: var(--slate-900);
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--sky-main);
+      background: var(--sky-light);
+    }
+
+    .opt-btn:disabled {
+      cursor: default;
+    }
+
+    .opt-btn.correct {
+      background: var(--emerald-light);
+      border-color: var(--emerald-main);
+      color: #065f46;
+    }
+
+    .opt-btn.wrong {
+      background: var(--rose-light);
+      border-color: var(--rose-main);
+      color: #9f1239;
+    }
+
+    .opt-key {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .short-input-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .short-input {
+      flex: 1;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid #cbd5e1;
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .short-input:focus {
+      border-color: var(--teal-main);
+    }
+
+    .btn-submit-short {
+      background: var(--teal-dark);
+      color: #ffffff;
+      border: none;
+      border-radius: 11px;
+      padding: 10px 15px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .btn-submit-short:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Kotak Umpan Balik / Pembahasan */
+    .feedback-banner {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      font-size: 0.88rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .feedback-banner.success {
+      background: var(--emerald-light);
+      border: 1.5px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .feedback-banner.error {
+      background: var(--rose-light);
+      border: 1.5px solid #fda4af;
+      color: #9f1239;
+    }
+
+    /* Riwayat Langkah */
+    .history-box {
+      background: #f8fafc;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px 14px;
+      max-height: 170px;
+      overflow-y: auto;
+    }
+
+    .history-box h4 {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      color: var(--slate-500);
+      margin-bottom: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .history-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.82rem;
+    }
+
+    .history-list li {
+      padding: 6px 9px;
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      color: var(--slate-700);
+    }
+
+    /* ========================================= */
+    /* TAB 3: REFLEKSI & RAPOR AKHIR             */
+    /* ========================================= */
+    .rapor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .rapor-card {
+      background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+      border: 2px solid #99f6e4;
+      border-radius: 16px;
+      padding: 16px;
+      text-align: center;
+    }
+
+    .rapor-card .val {
+      font-size: 1.7rem;
+      font-weight: 900;
+      color: var(--teal-dark);
+      margin-top: 4px;
+    }
+
+    .reflection-field {
+      margin-bottom: 15px;
+    }
+
+    .reflection-field label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--slate-900);
+      margin-bottom: 6px;
+    }
+
+    .reflection-field textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+      resize: vertical;
+      outline: none;
+    }
+
+    .reflection-field textarea:focus {
+      border-color: var(--sky-main);
+      box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.14);
+    }
+
+    .summary-output {
+      display: none;
+      margin-top: 18px;
+      background: #f0fdfa;
+      border: 2px solid var(--teal-main);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .summary-output.show {
+      display: block;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .summary-pre {
+      white-space: pre-wrap;
+      font-family: inherit;
+      font-size: 0.9rem;
+      color: var(--slate-900);
+      margin-top: 10px;
+      line-height: 1.6;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--slate-900);
+      border: none;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOPBAR & NAVIGASI -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">🎲</div>
+        <div>
+          <h1>Ular Tangga Peluang</h1>
+          <p>Petualangan Interaktif Matematika SMP / SMA</p>
+        </div>
+      </div>
+
+      <nav class="nav-tabs" aria-label="Navigasi Utama">
+        <button class="tab-btn active" id="tabBtn-materi" onclick="switchTab('materi')">
+          📘 1. Tujuan &amp; Materi Ajar
+        </button>
+        <button class="tab-btn" id="tabBtn-game" onclick="switchTab('game')">
+          🐍 2. Papan Game (Petak 1–20)
+        </button>
+        <button class="tab-btn finish-tab" id="tabBtn-refleksi" onclick="switchTab('refleksi')">
+          🏆 3. Selesai &amp; Refleksi
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: TUJUAN PEMBELAJARAN & MATERI AJAR                  -->
+    <!-- ========================================================= -->
+    <section id="panel-materi" class="tab-panel active">
+      <div class="hero-banner">
+        <div class="hero-text">
+          <span class="hero-pill">🎯 Modul Pra-Permainan • Matematika Peluang</span>
+          <h2>Kuasai Konsep Peluang, Taklukkan Ular &amp; Tangga!</h2>
+          <p>
+            Pahami ruang sampel, peluang teoretik, komplemen, peluang empirik, serta kejadian majemuk sebelum melempar dadu dan melangkah dari <strong>Petak 1 menuju Petak 20</strong>.
+          </p>
+        </div>
+        <button class="btn-primary-cta" onclick="switchTab('game')">
+          Mulai Bermain Sekarang 🎲
+        </button>
+      </div>
+
+      <!-- Tujuan Pembelajaran -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🎯 Tujuan Pembelajaran</h3>
+          <span style="font-size:0.8rem; color:var(--slate-500); font-weight:600;">4 Capaian Kompetensi Siswa</span>
+        </div>
+        <div class="grid-2">
+          <div class="goal-item">
+            <div class="goal-num">1</div>
+            <div>
+              <strong>Mengidentifikasi Ruang Sampel</strong>
+              <p style="font-size:0.86rem; color:var(--slate-700);">Menentukan ruang sampel (<em>S</em>), titik sampel, dan banyak anggota kejadian pada percobaan koin, dadu, maupun pengambilan bola/kartu.</p>
+            </div>
+          </div>
+          <div class="goal-item">
+            <div class="goal-num">2</div>
+            <div>
+              <strong>Menghitung Peluang Teoretik &amp; Komplemen</strong>
+              <p style="font-size:0.86rem; color:var(--slate-700);">Menerapkan rumus <em>P(A) = n(A)/n(S)</em> dan menentukan peluang komplemen <em>P(A') = 1 &minus; P(A)</em> secara akurat.</p>
+            </div>
+          </div>
+          <div class="goal-item">
+            <div class="goal-num">3</div>
+            <div>
+              <strong>Membedakan Peluang Empirik</strong>
+              <p style="font-size:0.86rem; color:var(--slate-700);">Menghitung frekuensi relatif / peluang empirik dari data hasil percobaan berulang <em>f(A)/N</em>.</p>
+            </div>
+          </div>
+          <div class="goal-item">
+            <div class="goal-num">4</div>
+            <div>
+              <strong>Menganalisis Kejadian Majemuk</strong>
+              <p style="font-size:0.86rem; color:var(--slate-700);">Menyelesaikan masalah kontekstual kejadian saling lepas (<em>atau</em>) dan kejadian saling bebas (<em>dan</em>).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ringkasan Rumus Peluang -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📐 Ringkasan Rumus Utama Peluang</h3>
+          <span style="font-size:0.8rem; color:var(--teal-dark); font-weight:700;">Rentang Nilai: 0 &le; P(A) &le; 1</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Konsep Peluang</th>
+                <th>Rumus</th>
+                <th>Keterangan &amp; Catatan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Ruang Sampel (S)</strong></td>
+                <td><span class="formula-chip">n(S)</span></td>
+                <td>Total semua hasil yang mungkin terjadi. Contoh: 1 dadu &rarr; <em>n(S) = 6</em>; 2 koin &rarr; <em>n(S) = 4</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Peluang Teoretik</strong></td>
+                <td><span class="formula-chip">P(A) = n(A) / n(S)</span></td>
+                <td><em>n(A)</em> adalah banyak titik sampel kejadian A, dibagi total ruang sampel <em>n(S)</em>.</td>
+              </tr>
+              <tr>
+                <td><strong>Peluang Komplemen</strong></td>
+                <td><span class="formula-chip">P(A') = 1 &minus; P(A)</span></td>
+                <td>Peluang kejadian <strong>bukan A</strong> (kejadian A tidak terjadi).</td>
+              </tr>
+              <tr>
+                <td><strong>Peluang Empirik</strong></td>
+                <td><span class="formula-chip">P_emp(A) = f(A) / N</span></td>
+                <td><em>f(A)</em> = frekuensi munculnya kejadian A dalam <em>N</em> kali percobaan nyata.</td>
+              </tr>
+              <tr>
+                <td><strong>Kejadian Saling Lepas</strong></td>
+                <td><span class="formula-chip">P(A &cup; B) = P(A) + P(B)</span></td>
+                <td>Kata kunci <strong>"ATAU"</strong> pada dua kejadian yang tidak bisa terjadi bersamaan.</td>
+              </tr>
+              <tr>
+                <td><strong>Kejadian Saling Bebas</strong></td>
+                <td><span class="formula-chip">P(A &cap; B) = P(A) &times; P(B)</span></td>
+                <td>Kata kunci <strong>"DAN"</strong> pada dua percobaan yang tidak saling memengaruhi.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3 Contoh Soal Langkah demi Langkah -->
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">📝 3 Contoh Soal Langkah demi Langkah</h3>
+        </div>
+        <div class="grid-3">
+          <div class="example-box">
+            <span class="example-badge">Contoh 1 • Peluang Teoretik</span>
+            <p style="font-size:0.9rem; font-weight:700;">Sebuah dadu bersisi enam dilempar sekali. Tentukan peluang muncul mata dadu bilangan prima!</p>
+            <ol>
+              <li>Ruang sampel <em>S = {1, 2, 3, 4, 5, 6}</em> &rarr; <strong>n(S) = 6</strong>.</li>
+              <li>Mata dadu prima <em>A = {2, 3, 5}</em> &rarr; <strong>n(A) = 3</strong>.</li>
+              <li><em>P(A) = 3/6</em> = <strong>1/2</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="example-box">
+            <span class="example-badge">Contoh 2 • Komplemen &amp; Empirik</span>
+            <p style="font-size:0.9rem; font-weight:700;">Dalam 50 kali pelemparan koin, muncul Gambar 28 kali. Tentukan peluang empirik muncul Angka!</p>
+            <ol>
+              <li>Frekuensi Angka = 50 &minus; 28 = <strong>22 kali</strong>.</li>
+              <li>Total percobaan <strong>N = 50</strong>.</li>
+              <li><em>P_emp(Angka) = 22/50</em> = <strong>11/25</strong>.</li>
+            </ol>
+          </div>
+
+          <div class="example-box">
+            <span class="example-badge">Contoh 3 • Kejadian Saling Bebas</span>
+            <p style="font-size:0.9rem; font-weight:700;">Sebuah koin dan sebuah dadu dilempar bersamaan. Berapa peluang muncul Angka pada koin DAN mata dadu 4?</p>
+            <ol>
+              <li>Peluang Angka pada koin: <em>P(A) = 1/2</em>.</li>
+              <li>Peluang dadu 4: <em>P(B) = 1/6</em>.</li>
+              <li>Saling bebas: <em>P(A &cap; B) = 1/2 &times; 1/6</em> = <strong>1/12</strong>.</li>
+            </ol>
+          </div>
+        </div>
+
+        <!-- Catatan Miskonsepsi -->
+        <div class="misconception-box" style="margin-top:16px;">
+          <h4>⚠️ Catatan Miskonsepsi Umum yang Harus Dihindari</h4>
+          <ul>
+            <li><strong>Peluang lebih dari 1 atau negatif:</strong> Nilai peluang tidak pernah lebih dari 1 (misal 5/4 adalah keliru) dan tidak pernah negatif.</li>
+            <li><strong>Ruang sampel 2 dadu dianggap 12:</strong> Dua dadu memiliki <em>6 &times; 6 = 36</em> titik sampel, bukan 6 + 6 = 12.</li>
+            <li><strong>Tertukar antara "ATAU" (+) dan "DAN" (&times;):</strong> Kejadian saling lepas dijumlahkan, sedangkan kejadian saling bebas dikalikan.</li>
+          </ul>
+        </div>
+
+        <div style="margin-top:18px; text-align:right;">
+          <button class="btn-primary-cta" onclick="switchTab('game')">
+            Lanjut ke Papan Ular Tangga ➔
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PAPAN GAME ULAR TANGGA PELUANG (PETAK 1 - 20)      -->
+    <!-- ========================================================= -->
+    <section id="panel-game" class="tab-panel">
+
+      <!-- Bar Statistik Real-Time -->
+      <div class="stats-bar">
+        <div class="stat-pill">
+          <div class="stat-label">Posisi Pion</div>
+          <div class="stat-value" id="stat-pos">Petak 1 / 20</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Total Poin</div>
+          <div class="stat-value" id="stat-score" style="color:var(--orange-main);">0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Ketepatan Soal</div>
+          <div class="stat-value" id="stat-acc" style="color:var(--sky-dark);">0 / 0</div>
+        </div>
+        <div class="stat-pill">
+          <div class="stat-label">Status Giliran</div>
+          <div class="stat-value" id="stat-turn" style="font-size:0.95rem; color:var(--teal-dark); padding-top:4px;">Siap Lempar Dadu</div>
+        </div>
+      </div>
+
+      <div class="game-layout">
+        <!-- KOLOM KIRI: PAPAN 5x4 ZIG-ZAG -->
+        <div>
+          <div class="board-wrapper" id="board-wrapper">
+            <!-- SVG Overlay untuk garis Ular & Tangga -->
+            <svg class="board-svg-overlay" id="board-svg" viewBox="0 0 500 400" preserveAspectRatio="none"></svg>
+
+            <!-- Grid 20 Petak -->
+            <div class="board-grid" id="board-grid"></div>
+
+            <!-- Pion Pemain -->
+            <div class="player-pawn" id="player-pawn" title="Pion Pemain">🧑‍🎓</div>
+          </div>
+
+          <!-- Legenda Papan -->
+          <div class="board-legend">
+            <span class="legend-item">🪜 <strong>Tangga Naik:</strong> 3&rarr;8, 10&rarr;15, 12&rarr;18</span>
+            <span class="legend-item">🐍 <strong>Ular Turun:</strong> 9&rarr;4, 14&rarr;7, 19&rarr;11</span>
+            <span class="legend-item">🏁 <strong>Target:</strong> Petak 20</span>
+          </div>
+        </div>
+
+        <!-- KOLOM KANAN: DADU, SOAL PELUANG & RIWAYAT -->
+        <div>
+          <!-- Panel Lempar Dadu -->
+          <div class="dice-panel">
+            <div style="display:flex; align-items:center; gap:14px;">
+              <div class="dice-box" id="dice-box">🎲</div>
+              <div>
+                <div style="font-weight:800; font-size:0.98rem; color:var(--slate-900);" id="dice-status-title">Giliran Melempar Dadu</div>
+                <p style="font-size:0.82rem; color:var(--slate-700);" id="dice-status-desc">Klik tombol di samping untuk melangkah di papan peluang.</p>
+              </div>
+            </div>
+            <button class="btn-roll" id="btn-roll-dice" onclick="rollDice()">
+              🎲 Lempar Dadu
+            </button>
+          </div>
+
+          <!-- Kartu Soal Peluang -->
+          <div class="quiz-card" id="quiz-card">
+            <div class="quiz-meta">
+              <span class="quiz-badge" id="quiz-badge">Menunggu Lemparan Dadu</span>
+              <span style="font-size:0.78rem; font-weight:700; color:var(--teal-dark);" id="quiz-reward">+100 Poin jika benar</span>
+            </div>
+
+            <div class="quiz-question" id="quiz-question">
+              Tekan tombol <strong>"Lempar Dadu"</strong> untuk bergerak ke petak tujuan dan membuka tantangan soal peluang!
+            </div>
+
+            <!-- Pilihan Ganda A, B, C, D -->
+            <div class="options-list" id="options-list"></div>
+
+            <!-- Input Jawaban Singkat / Pecahan -->
+            <div id="short-answer-area" style="display:none;">
+              <div style="font-size:0.78rem; font-weight:700; color:var(--slate-500);">
+                Atau ketik jawaban pecahan/desimal langsung (contoh: <code>1/2</code> atau <code>3/10</code>):
+              </div>
+              <div class="short-input-row">
+                <input type="text" class="short-input" id="short-answer-input" placeholder="Ketik jawabanmu..." onkeydown="if(event.key==='Enter') submitShortAnswer()" />
+                <button class="btn-submit-short" id="btn-submit-short" onclick="submitShortAnswer()">Jawab</button>
+              </div>
+            </div>
+
+            <!-- Pembahasan & Umpan Balik -->
+            <div class="feedback-banner" id="feedback-banner"></div>
+          </div>
+
+          <!-- Riwayat Langkah -->
+          <div class="history-box">
+            <h4>📜 Riwayat Langkah &amp; Peristiwa</h4>
+            <ul class="history-list" id="history-list">
+              <li>🚀 Permainan dimulai di <strong>Petak 1</strong>. Ayo lempar dadu!</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: REFLEKSI PEMBELAJARAN & RAPOR AKHIR                -->
+    <!-- ========================================================= -->
+    <section id="panel-refleksi" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">🏆 Rapor Hasil Permainan &amp; Refleksi Pembelajaran</h3>
+          <button class="btn-secondary" onclick="resetGame()">🔄 Main Ulang</button>
+        </div>
+
+        <!-- Ringkasan Statistik Akhir -->
+        <div class="rapor-grid">
+          <div class="rapor-card">
+            <div class="stat-label">Posisi Akhir</div>
+            <div class="val" id="rapor-pos">Petak 1 / 20</div>
+          </div>
+          <div class="rapor-card">
+            <div class="stat-label">Total Poin</div>
+            <div class="val" id="rapor-score" style="color:var(--orange-main);">0 Poin</div>
+          </div>
+          <div class="rapor-card">
+            <div class="stat-label">Soal Terjawab Benar</div>
+            <div class="val" id="rapor-correct" style="color:var(--sky-dark);">0 / 0</div>
+          </div>
+          <div class="rapor-card">
+            <div class="stat-label">Persentase Ketepatan</div>
+            <div class="val" id="rapor-percent" style="color:var(--emerald-main);">0%</div>
+          </div>
+        </div>
+
+        <p style="font-size:0.92rem; color:var(--slate-700); margin-bottom:16px;">
+          Lengkapi keempat pertanyaan refleksi berikut untuk mengevaluasi pemahamanmu tentang materi <strong>Peluang</strong>:
+        </p>
+
+        <div class="reflection-field">
+          <label for="ref-1">1. Konsep atau rumus peluang mana yang paling kamu kuasai setelah bermain?</label>
+          <textarea id="ref-1" placeholder="Contoh: Saya paling menguasai peluang teoretik P(A) = n(A)/n(S) dan peluang komplemen..."></textarea>
+        </div>
+
+        <div class="reflection-field">
+          <label for="ref-2">2. Soal atau petak mana yang paling menantang, dan apa yang sempat membuatmu ragu?</label>
+          <textarea id="ref-2" placeholder="Contoh: Soal tentang dua dadu dan kejadian saling bebas sempat membuat saya ragu menentukan ruang sampelnya..."></textarea>
+        </div>
+
+        <div class="reflection-field">
+          <label for="ref-3">3. Bagaimana strategimu menghindari kesalahan umum (miskonsepsi) dalam menghitung peluang?</label>
+          <textarea id="ref-3" placeholder="Contoh: Menuliskan anggota ruang sampel terlebih dahulu dan memastikan hasil pecahan tidak lebih dari 1..."></textarea>
+        </div>
+
+        <div class="reflection-field">
+          <label for="ref-4">4. Sebutkan contoh penerapan konsep peluang yang kamu temui dalam kehidupan sehari-hari!</label>
+          <textarea id="ref-4" placeholder="Contoh: Prakiraan cuaca hujan, undian berhadiah, permainan papan dadu, atau prediksi hasil pertandingan..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn-primary-cta" onclick="saveReflectionSummary()">
+            💾 Simpan &amp; Tampilkan Ringkasan Refleksi
+          </button>
+          <button class="btn-secondary" onclick="switchTab('game')">
+            ⬅️ Kembali ke Papan Game
+          </button>
+        </div>
+
+        <!-- Ringkasan Refleksi yang Dihasilkan -->
+        <div class="summary-output" id="summary-output">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--teal-dark); font-size:1rem;">📋 Ringkasan Refleksi &amp; Rapor Siswa</strong>
+            <button class="btn-secondary" style="padding:7px 12px; font-size:0.8rem;" onclick="copySummaryText()">📋 Salin Ringkasan</button>
+          </div>
+          <div class="summary-pre" id="summary-pre"></div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. DATA PAPAN ULAR TANGGA (PETAK 1 - 20) & BANK 20 SOAL PELUANG UNIK
+       ========================================================================= */
+    const LADDERS = {
+      3: 8,
+      10: 15,
+      12: 18
+    };
+
+    const SNAKES = {
+      9: 4,
+      14: 7,
+      19: 11
+    };
+
+    // 20 Soal Peluang Unik (Petak 1 sampai Petak 20)
+    const QUESTION_BANK = {
+      1: {
+        topic: "Ruang Sampel Koin",
+        q: "Sebuah uang logam (koin) dilempar sekali. Berapakah banyak titik sampel n(S) dari percobaan tersebut?",
+        options: { A: "1", B: "2", C: "4", D: "6" },
+        correct: "B",
+        shortAccepted: ["2"],
+        explanation: "Satu koin memiliki 2 sisi yaitu Angka (A) dan Gambar (G), sehingga ruang sampel S = {A, G} dan n(S) = 2."
+      },
+      2: {
+        topic: "Peluang Bola Warna",
+        q: "Dalam kotak terdapat 4 bola merah, 3 bola biru, dan 3 bola kuning. Satu bola diambil acak. Berapa peluang terambilnya bola biru?",
+        options: { A: "3/10", B: "4/10", C: "3/7", D: "1/3" },
+        correct: "A",
+        shortAccepted: ["3/10", "0.3", "0,3"],
+        explanation: "Total bola n(S) = 4 + 3 + 3 = 10. Banyak bola biru n(B) = 3, sehingga P(Biru) = 3/10."
+      },
+      3: {
+        topic: "Tangga Petak 3 • Peluang Dadu",
+        q: "Sebuah dadu bersisi 6 dilempar sekali. Peluang muncul mata dadu faktor dari 6 adalah...",
+        options: { A: "1/2", B: "2/3", C: "1/3", D: "5/6" },
+        correct: "B",
+        shortAccepted: ["2/3", "4/6"],
+        explanation: "Faktor dari 6 pada dadu adalah {1, 2, 3, 6} sehingga n(A) = 4. Maka P(A) = 4/6 = 2/3."
+      },
+      4: {
+        topic: "Peluang Komplemen",
+        q: "Peluang seorang pemanah mengenai sasaran adalah 0,72. Berapakah peluang pemanah tersebut meleset (tidak mengenai sasaran)?",
+        options: { A: "0,18", B: "0,28", C: "0,38", D: "0,72" },
+        correct: "B",
+        shortAccepted: ["0.28", "0,28", "28/100", "7/25"],
+        explanation: "Menggunakan peluang komplemen: P(A') = 1 − P(A) = 1 − 0,72 = 0,28."
+      },
+      5: {
+        topic: "Ruang Sampel 2 Koin",
+        q: "Dua koin dilempar bersamaan sekali. Peluang muncul keduanya Gambar (GG) adalah...",
+        options: { A: "1/2", B: "1/4", C: "3/4", D: "1/3" },
+        correct: "B",
+        shortAccepted: ["1/4", "0.25", "0,25"],
+        explanation: "Ruang sampel 2 koin = {AA, AG, GA, GG} dengan n(S) = 4. Kejadian GG hanya 1 titik sampel, jadi P(GG) = 1/4."
+      },
+      6: {
+        topic: "Peluang Empirik",
+        q: "Sebuah dadu dilempar 60 kali dan mata dadu 5 muncul sebanyak 12 kali. Peluang empirik muncul mata dadu 5 adalah...",
+        options: { A: "1/6", B: "1/5", C: "1/12", D: "5/12" },
+        correct: "B",
+        shortAccepted: ["1/5", "12/60", "0.2", "0,2"],
+        explanation: "Peluang empirik = f(A) / N = 12 / 60 = 1/5."
+      },
+      7: {
+        topic: "Peluang Kartu Bernomor",
+        q: "Kartu bernomor 1 sampai 15 dikocok lalu diambil satu kartu acak. Peluang terambil kartu bernomor kelipatan 4 adalah...",
+        options: { A: "1/5", B: "4/15", C: "1/3", D: "2/15" },
+        correct: "A",
+        shortAccepted: ["1/5", "3/15", "0.2", "0,2"],
+        explanation: "Kelipatan 4 antara 1 sampai 15 adalah {4, 8, 12} ada 3 kartu. Jadi P(A) = 3/15 = 1/5."
+      },
+      8: {
+        topic: "Peluang Komplemen Hujan",
+        q: "Jika peluang turun hujan pada sore hari adalah 3/8, maka peluang tidak turun hujan pada sore hari adalah...",
+        options: { A: "3/8", B: "5/8", C: "1/8", D: "7/8" },
+        correct: "B",
+        shortAccepted: ["5/8", "0.625", "0,625"],
+        explanation: "P(Tidak hujan) = 1 − 3/8 = 8/8 − 3/8 = 5/8."
+      },
+      9: {
+        topic: "Kepala Ular Petak 9 • Dua Dadu",
+        q: "Dua dadu dilempar bersamaan sekali. Berapakah banyak seluruh titik sampel n(S) dari percobaan tersebut?",
+        options: { A: "12", B: "18", C: "24", D: "36" },
+        correct: "D",
+        shortAccepted: ["36"],
+        explanation: "Setiap dadu memiliki 6 sisi, sehingga dua dadu memiliki n(S) = 6 × 6 = 36 titik sampel (bukan 6 + 6 = 12)."
+      },
+      10: {
+        topic: "Tangga Petak 10 • Saling Lepas",
+        q: "Sebuah dadu dilempar sekali. Peluang muncul mata dadu 2 ATAU mata dadu 5 adalah...",
+        options: { A: "1/36", B: "1/6", C: "1/3", D: "2/3" },
+        correct: "C",
+        shortAccepted: ["1/3", "2/6"],
+        explanation: "Kejadian saling lepas: P(2 atau 5) = P(2) + P(5) = 1/6 + 1/6 = 2/6 = 1/3."
+      },
+      11: {
+        topic: "Peluang Huruf Kata",
+        q: "Satu huruf dipilih secara acak dari kata 'PELUANG'. Peluang terpilihnya huruf vokal adalah...",
+        options: { A: "2/7", B: "3/7", C: "4/7", D: "1/7" },
+        correct: "B",
+        shortAccepted: ["3/7"],
+        explanation: "Kata 'PELUANG' terdiri dari 7 huruf. Huruf vokalnya adalah E, U, A (3 huruf). Jadi P(Vokal) = 3/7."
+      },
+      12: {
+        topic: "Tangga Petak 12 • Kejadian Saling Bebas",
+        q: "Satu koin dan satu dadu dilempar bersamaan. Peluang muncul Gambar pada koin DAN mata dadu genap adalah...",
+        options: { A: "1/4", B: "1/2", C: "1/6", D: "1/12" },
+        correct: "A",
+        shortAccepted: ["1/4", "3/12", "0.25", "0,25"],
+        explanation: "Saling bebas: P(Gambar) = 1/2 dan P(Genap) = 3/6 = 1/2. Maka P(G dan Genap) = 1/2 × 1/2 = 1/4."
+      },
+      13: {
+        topic: "Peluang Empirik Koin",
+        q: "Dalam 40 kali pelemparan koin, muncul Angka 18 kali. Peluang empirik muncul Gambar adalah...",
+        options: { A: "9/20", B: "11/20", C: "18/40", D: "1/2" },
+        correct: "B",
+        shortAccepted: ["11/20", "22/40", "0.55", "0,55"],
+        explanation: "Frekuensi Gambar = 40 − 18 = 22 kali. Maka P_emp(Gambar) = 22/40 = 11/20."
+      },
+      14: {
+        topic: "Kepala Ular Petak 14 • Jumlah Mata Dadu",
+        q: "Dua dadu dilempar bersamaan sekali. Peluang muncul jumlah kedua mata dadu sama dengan 7 adalah...",
+        options: { A: "1/6", B: "1/12", C: "5/36", D: "7/36" },
+        correct: "A",
+        shortAccepted: ["1/6", "6/36"],
+        explanation: "Pasangan berjumlah 7: (1,6), (2,5), (3,4), (4,3), (5,2), (6,1) ada 6 pasang dari 36. Jadi P = 6/36 = 1/6."
+      },
+      15: {
+        topic: "Frekuensi Harapan",
+        q: "Sebuah dadu dilempar 120 kali. Berapa frekuensi harapan munculnya mata dadu kurang dari 3?",
+        options: { A: "20 kali", B: "40 kali", C: "60 kali", D: "80 kali" },
+        correct: "B",
+        shortAccepted: ["40", "40 kali"],
+        explanation: "Mata dadu < 3 adalah {1, 2} dengan P = 2/6 = 1/3. Frekuensi harapan = 1/3 × 120 = 40 kali."
+      },
+      16: {
+        topic: "Peluang Komplemen Bola",
+        q: "Sebuah kantong berisi 6 kelereng hijau, 5 putih, dan 4 hitam. Diambil 1 kelereng acak. Peluang terambil BUKAN kelereng hitam adalah...",
+        options: { A: "4/15", B: "11/15", C: "2/5", D: "3/5" },
+        correct: "B",
+        shortAccepted: ["11/15"],
+        explanation: "Total kelereng = 15. Peluang hitam = 4/15, sehingga P(bukan hitam) = 1 − 4/15 = 11/15."
+      },
+      17: {
+        topic: "Tiga Koin Bersamaan",
+        q: "Tiga uang logam dilempar bersamaan sekali. Peluang muncul tepat 2 Angka dan 1 Gambar adalah...",
+        options: { A: "1/8", B: "2/8", C: "3/8", D: "1/2" },
+        correct: "C",
+        shortAccepted: ["3/8", "0.375", "0,375"],
+        explanation: "Ruang sampel 3 koin = 8. Kejadian 2 Angka 1 Gambar adalah {AAG, AGA, GAA} ada 3. Jadi P = 3/8."
+      },
+      18: {
+        topic: "Pengambilan dengan Pengembalian",
+        q: "Kotak berisi 3 bola merah dan 2 bola putih. Diambil 1 bola lalu DIKEMBALIKAN, kemudian diambil 1 bola lagi. Peluang kedua bola merah adalah...",
+        options: { A: "9/25", B: "6/25", C: "3/10", D: "6/20" },
+        correct: "A",
+        shortAccepted: ["9/25", "0.36", "0,36"],
+        explanation: "Karena dikembalikan, kedua pengambilan saling bebas: P(M1 dan M2) = 3/5 × 3/5 = 9/25."
+      },
+      19: {
+        topic: "Kepala Ular Petak 19 • Dadu Kembar",
+        q: "Dua dadu dilempar bersamaan sekali. Peluang muncul mata dadu kembar (sama) adalah...",
+        options: { A: "1/36", B: "1/12", C: "1/6", D: "1/3" },
+        correct: "C",
+        shortAccepted: ["1/6", "6/36"],
+        explanation: "Mata dadu kembar = {(1,1), (2,2), (3,3), (4,4), (5,5), (6,6)} ada 6 dari 36. Jadi P = 6/36 = 1/6."
+      },
+      20: {
+        topic: "Petak Finish 20 • Tantangan Akhir",
+        q: "Sebuah kartu diambil dari setumpuk kartu bernomor 1 sampai 20. Peluang terambil kartu bernomor bilangan prima ATAU kelipatan 10 adalah...",
+        options: { A: "1/2", B: "9/20", C: "11/20", D: "2/5" },
+        correct: "A",
+        shortAccepted: ["1/2", "10/20", "0.5", "0,5"],
+        explanation: "Prima (1–20) = {2,3,5,7,11,13,17,19} (8 kartu). Kelipatan 10 = {10,20} (2 kartu). Keduanya saling lepas: P = 8/20 + 2/20 = 10/20 = 1/2."
+      }
+    };
+
+    /* =========================================================================
+       2. STATE PERMAINAN
+       ========================================================================= */
+    const state = {
+      currentPos: 1,
+      prevPos: 1,
+      targetPos: 1,
+      score: 0,
+      answeredCount: 0,
+      correctCount: 0,
+      awaitingAnswer: false,
+      isRolling: false,
+      gameFinished: false,
+      usedQuestions: new Set()
+    };
+
+    /* =========================================================================
+       3. LOGIKA RENDER PAPAN 5x4 ZIG-ZAG (BOUSTROPHEDON) & SVG ULAR TANGGA
+       ========================================================================= */
+    // Mengonversi nomor petak (1..20) menjadi koordinat grid (row 0..3 dari atas, col 0..4 dari kiri)
+    function getGridCoords(tileNum) {
+      const zeroIdx = tileNum - 1;
+      const rowFromBottom = Math.floor(zeroIdx / 5); // 0 = baris bawah (1..5), 3 = baris atas (16..20)
+      const colInRow = zeroIdx % 5;
+      const col = (rowFromBottom % 2 === 0) ? colInRow : (4 - colInRow);
+      const rowFromTop = 3 - rowFromBottom;
+      return { row: rowFromTop, col: col };
+    }
+
+    function buildBoard() {
+      const grid = document.getElementById("board-grid");
+      grid.innerHTML = "";
+
+      // Buat matriks 4x5 agar urutan DOM sesuai baris atas ke bawah
+      const matrix = Array.from({ length: 4 }, () => Array(5).fill(null));
+      for (let num = 1; num <= 20; num++) {
+        const { row, col } = getGridCoords(num);
+        matrix[row][col] = num;
+      }
+
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 5; c++) {
+          const num = matrix[r][c];
+          const cell = document.createElement("div");
+          cell.id = `cell-${num}`;
+          cell.className = `board-cell ${num % 2 === 0 ? "cell-even" : "cell-odd"}`;
+
+          let badgeHTML = "";
+          let centerIcon = "";
+
+          if (num === 1) {
+            cell.classList.add("cell-start");
+            badgeHTML = `<span class="cell-tag tag-goal">START</span>`;
+            centerIcon = "🚩";
+          } else if (num === 20) {
+            cell.classList.add("cell-finish");
+            badgeHTML = `<span class="cell-tag tag-goal">FINISH</span>`;
+            centerIcon = "🏆";
+          } else if (LADDERS[num]) {
+            cell.classList.add("cell-ladder");
+            badgeHTML = `<span class="cell-tag tag-ladder">🪜 &rarr; ${LADDERS[num]}</span>`;
+            centerIcon = "🪜";
+          } else if (SNAKES[num]) {
+            cell.classList.add("cell-snake");
+            badgeHTML = `<span class="cell-tag tag-snake">🐍 &rarr; ${SNAKES[num]}</span>`;
+            centerIcon = "🐍";
+          } else {
+            centerIcon = num % 3 === 0 ? "🎲" : (num % 2 === 0 ? "🪙" : "🎯");
+          }
+
+          cell.innerHTML = `
+            <div class="cell-top">
+              <span>${num}</span>
+              ${badgeHTML}
+            </div>
+            <div class="cell-icon">${centerIcon}</div>
+          `;
+          grid.appendChild(cell);
+        }
+      }
+
+      drawSnakesAndLaddersSVG();
+      updatePawnPosition(state.currentPos);
+    }
+
+    function drawSnakesAndLaddersSVG() {
+      const svg = document.getElementById("board-svg");
+      svg.innerHTML = "";
+
+      const getCenterPercent = (tile) => {
+        const { row, col } = getGridCoords(tile);
+        return {
+          x: (col + 0.5) * 100, // dalam skala viewBox 500x400
+          y: (row + 0.5) * 100
+        };
+      };
+
+      // Gambar Tangga (Hijau Toska / Emerald)
+      Object.entries(LADDERS).forEach(([fromStr, toNum]) => {
+        const p1 = getCenterPercent(Number(fromStr));
+        const p2 = getCenterPercent(toNum);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", p1.x);
+        line.setAttribute("y1", p1.y);
+        line.setAttribute("x2", p2.x);
+        line.setAttribute("y2", p2.y);
+        line.setAttribute("stroke", "rgba(16, 185, 129, 0.55)");
+        line.setAttribute("stroke-width", "10");
+        line.setAttribute("stroke-dasharray", "8 6");
+        line.setAttribute("stroke-linecap", "round");
+        svg.appendChild(line);
+      });
+
+      // Gambar Ular (Merah Mawar Melengkung)
+      Object.entries(SNAKES).forEach(([fromStr, toNum]) => {
+        const p1 = getCenterPercent(Number(fromStr));
+        const p2 = getCenterPercent(toNum);
+        const midX = (p1.x + p2.x) / 2 + 28;
+        const midY = (p1.y + p2.y) / 2;
+
+        const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", `M ${p1.x} ${p1.y} Q ${midX} ${midY} ${p2.x} ${p2.y}`);
+        path.setAttribute("fill", "none");
+        path.setAttribute("stroke", "rgba(225, 29, 72, 0.52)");
+        path.setAttribute("stroke-width", "7");
+        path.setAttribute("stroke-linecap", "round");
+        svg.appendChild(path);
+      });
+    }
+
+    function updatePawnPosition(tileNum) {
+      // Hapus highlight petak lama
+      document.querySelectorAll(".board-cell").forEach(el => el.classList.remove("cell-current"));
+      const activeCell = document.getElementById(`cell-${tileNum}`);
+      if (activeCell) {
+        activeCell.classList.add("cell-current");
+      }
+
+      const pawn = document.getElementById("player-pawn");
+      const wrapper = document.getElementById("board-wrapper");
+      if (!activeCell || !wrapper) return;
+
+      const cellRect = activeCell.getBoundingClientRect();
+      const wrapRect = wrapper.getBoundingClientRect();
+
+      const leftPx = (cellRect.left - wrapRect.left) + (cellRect.width / 2);
+      const topPx = (cellRect.top - wrapRect.top) + (cellRect.height * 0.62);
+
+      pawn.style.left = `${leftPx}px`;
+      pawn.style.top = `${topPx}px`;
+    }
+
+    window.addEventListener("resize", () => {
+      updatePawnPosition(state.currentPos);
+    });
+
+    /* =========================================================================
+       4. MEKANISME LEMPAR DADU & SOAL PELUANG
+       ========================================================================= */
+    function rollDice() {
+      if (state.isRolling || state.awaitingAnswer || state.gameFinished) return;
+
+      state.isRolling = true;
+      const rollBtn = document.getElementById("btn-roll-dice");
+      const diceBox = document.getElementById("dice-box");
+      rollBtn.disabled = true;
+      diceBox.classList.add("rolling");
+
+      const diceFaces = ["⚀", "⚁", "⚂", "⚃", "⚄", "⚅"];
+      let ticks = 0;
+
+      const interval = setInterval(() => {
+        const randFace = diceFaces[Math.floor(Math.random() * 6)];
+        diceBox.textContent = randFace;
+        ticks++;
+
+        if (ticks >= 8) {
+          clearInterval(interval);
+          diceBox.classList.remove("rolling");
+
+          const diceValue = Math.floor(Math.random() * 6) + 1;
+          diceBox.textContent = `${diceValue}`;
+
+          state.prevPos = state.currentPos;
+          let nextTile = state.currentPos + diceValue;
+          if (nextTile > 20) {
+            nextTile = 20; // Langsung menuju petak Finish 20
+          }
+
+          state.targetPos = nextTile;
+          state.currentPos = nextTile;
+          updatePawnPosition(state.currentPos);
+          updateStatsUI("Jawab Soal Petak " + nextTile);
+
+          document.getElementById("dice-status-title").textContent = `Dadu Muncul Angka ${diceValue}!`;
+          document.getElementById("dice-status-desc").textContent = `Pion melangkah dari Petak ${state.prevPos} ke Petak ${nextTile}. Jawab soal untuk mengunci posisi!`;
+
+          addHistory(`🎲 Dadu keluar <strong>${diceValue}</strong> &rarr; Pion melangkah ke <strong>Petak ${nextTile}</strong>.`);
+
+          state.isRolling = false;
+          state.awaitingAnswer = true;
+          presentQuestionForTile(nextTile);
+        }
+      }, 65);
+    }
+
+    function presentQuestionForTile(tileNum) {
+      const qData = QUESTION_BANK[tileNum] || QUESTION_BANK[1];
+      const quizCard = document.getElementById("quiz-card");
+      const feedbackBanner = document.getElementById("feedback-banner");
+
+      quizCard.classList.add("active-question");
+      feedbackBanner.className = "feedback-banner";
+      feedbackBanner.innerHTML = "";
+
+      document.getElementById("quiz-badge").textContent = `Petak ${tileNum} • ${qData.topic}`;
+      document.getElementById("quiz-question").textContent = qData.q;
+
+      const optionsList = document.getElementById("options-list");
+      optionsList.innerHTML = "";
+
+      ["A", "B", "C", "D"].forEach(key => {
+        const btn = document.createElement("button");
+        btn.className = "opt-btn";
+        btn.id = `opt-btn-${key}`;
+        btn.innerHTML = `<span class="opt-key">${key}</span><span>${qData.options[key]}</span>`;
+        btn.onclick = () => checkAnswer(key);
+        optionsList.appendChild(btn);
+      });
+
+      const shortArea = document.getElementById("short-answer-area");
+      const shortInput = document.getElementById("short-answer-input");
+      const shortBtn = document.getElementById("btn-submit-short");
+      shortArea.style.display = "block";
+      shortInput.value = "";
+      shortInput.disabled = false;
+      shortBtn.disabled = false;
+    }
+
+    function submitShortAnswer() {
+      if (!state.awaitingAnswer) return;
+      const val = document.getElementById("short-answer-input").value.trim();
+      if (!val) return;
+      checkAnswer(val);
+    }
+
+    function checkAnswer(userAnswer) {
+      if (!state.awaitingAnswer) return;
+      state.awaitingAnswer = false;
+
+      const qData = QUESTION_BANK[state.targetPos] || QUESTION_BANK[1];
+      const normalized = userAnswer.trim().toLowerCase().replace(/\s+/g, "");
+
+      const isOptionMatch = normalized === qData.correct.toLowerCase();
+      const isShortMatch = qData.shortAccepted.some(ans => ans.toLowerCase().replace(/\s+/g, "") === normalized);
+      const isCorrect = isOptionMatch || isShortMatch;
+
+      state.answeredCount++;
+
+      // Nonaktifkan semua tombol jawaban
+      ["A", "B", "C", "D"].forEach(k => {
+        const btn = document.getElementById(`opt-btn-${k}`);
+        if (btn) {
+          btn.disabled = true;
+          if (k === qData.correct) btn.classList.add("correct");
+          else if (k.toLowerCase() === normalized && !isCorrect) btn.classList.add("wrong");
+        }
+      });
+      document.getElementById("short-answer-input").disabled = true;
+      document.getElementById("btn-submit-short").disabled = true;
+      document.getElementById("quiz-card").classList.remove("active-question");
+
+      const feedbackBanner = document.getElementById("feedback-banner");
+
+      if (isCorrect) {
+        state.correctCount++;
+        state.score += 100;
+        let eventMessage = `<strong>✅ Benar! (+100 Poin)</strong><br>${qData.explanation}`;
+
+        // Cek Tangga Naik
+        if (LADDERS[state.currentPos]) {
+          const dest = LADDERS[state.currentPos];
+          eventMessage += `<br><br>🪜 <strong>BONUS TANGGA!</strong> Pion naik dari <strong>Petak ${state.currentPos}</strong> menuju <strong>Petak ${dest}</strong>!`;
+          addHistory(`✅ Benar di Petak ${state.currentPos} (+100 Poin) &amp; naik tangga 🪜 ke <strong>Petak ${dest}</strong>!`);
+          setTimeout(() => {
+            state.currentPos = dest;
+            updatePawnPosition(state.currentPos);
+            updateStatsUI("Siap Lempar Dadu");
+            checkWinCondition();
+          }, 600);
+        } else {
+          addHistory(`✅ Benar di <strong>Petak ${state.currentPos}</strong> (+100 Poin).`);
+          checkWinCondition();
+        }
+
+        feedbackBanner.className = "feedback-banner show success";
+        feedbackBanner.innerHTML = eventMessage;
+      } else {
+        let wrongMsg = `<strong>❌ Kurang Tepat!</strong> Jawaban yang benar adalah <strong>${qData.correct} (${qData.options[qData.correct]})</strong>.<br>${qData.explanation}`;
+
+        // Cek Ular Turun jika mendarat di kepala ular, atau mundur ke posisi sebelumnya
+        if (SNAKES[state.currentPos]) {
+          const tail = SNAKES[state.currentPos];
+          wrongMsg += `<br><br>🐍 <strong>AWAS ULAR!</strong> Karena salah di kepala ular Petak ${state.currentPos}, pion meluncur turun ke <strong>Petak ${tail}</strong>!`;
+          addHistory(`❌ Salah di Petak ${state.currentPos} &rarr; Terpeleset ular 🐍 turun ke <strong>Petak ${tail}</strong>.`);
+          setTimeout(() => {
+            state.currentPos = tail;
+            updatePawnPosition(state.currentPos);
+            updateStatsUI("Siap Lempar Dadu");
+          }, 650);
+        } else {
+          wrongMsg += `<br><br>↩️ Pion mundur kembali ke posisi sebelum melempar dadu (<strong>Petak ${state.prevPos}</strong>).`;
+          addHistory(`❌ Salah di Petak ${state.currentPos} &rarr; Pion kembali ke <strong>Petak ${state.prevPos}</strong>.`);
+          setTimeout(() => {
+            state.currentPos = state.prevPos;
+            updatePawnPosition(state.currentPos);
+            updateStatsUI("Siap Lempar Dadu");
+          }, 650);
+        }
+
+        feedbackBanner.className = "feedback-banner show error";
+        feedbackBanner.innerHTML = wrongMsg;
+      }
+
+      updateStatsUI(state.gameFinished ? "Selesai! 🏆" : "Siap Lempar Dadu");
+      if (!state.gameFinished) {
+        document.getElementById("btn-roll-dice").disabled = false;
+        document.getElementById("dice-status-title").textContent = "Siap Langkah Berikutnya";
+        document.getElementById("dice-status-desc").textContent = "Tekan Lempar Dadu untuk melanjutkan perjalanan!";
+      }
+    }
+
+    function checkWinCondition() {
+      if (state.currentPos >= 20) {
+        state.currentPos = 20;
+        state.gameFinished = true;
+        updatePawnPosition(20);
+        updateStatsUI("Finish! 🏆");
+        document.getElementById("btn-roll-dice").disabled = true;
+        document.getElementById("dice-status-title").textContent = "🏆 Selamat! Kamu Mencapai Petak 20!";
+        document.getElementById("dice-status-desc").textContent = "Klik tombol di bawah atau tab Selesai & Refleksi untuk melihat rapor akhirmu.";
+        addHistory(`🏆 <strong>SELAMAT!</strong> Pion mencapai <strong>Petak 20 (FINISH)</strong> dengan skor <strong>${state.score} Poin</strong>!`);
+
+        const feedbackBanner = document.getElementById("feedback-banner");
+        feedbackBanner.innerHTML += `
+          <div style="margin-top:12px;">
+            <button class="btn-primary-cta" style="padding:10px 16px; font-size:0.86rem;" onclick="switchTab('refleksi')">
+              Lihat Rapor &amp; Isi Refleksi Pembelajaran 🏆
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function updateStatsUI(turnText) {
+      document.getElementById("stat-pos").textContent = `Petak ${state.currentPos} / 20`;
+      document.getElementById("stat-score").textContent = `${state.score}`;
+      document.getElementById("stat-acc").textContent = `${state.correctCount} / ${state.answeredCount}`;
+      if (turnText) {
+        document.getElementById("stat-turn").textContent = turnText;
+      }
+      syncRaporData();
+    }
+
+    function addHistory(htmlText) {
+      const list = document.getElementById("history-list");
+      const li = document.createElement("li");
+      li.innerHTML = htmlText;
+      list.prepend(li);
+    }
+
+    /* =========================================================================
+       5. NAVIGASI TAB & LAYAR REFLEKSI PEMBELAJARAN
+       ========================================================================= */
+    function switchTab(tabName) {
+      ["materi", "game", "refleksi"].forEach(name => {
+        document.getElementById(`panel-${name}`).classList.toggle("active", name === tabName);
+        document.getElementById(`tabBtn-${name}`).classList.toggle("active", name === tabName);
+      });
+
+      if (tabName === "game") {
+        setTimeout(() => updatePawnPosition(state.currentPos), 50);
+      } else if (tabName === "refleksi") {
+        syncRaporData();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncRaporData() {
+      const pct = state.answeredCount > 0
+        ? Math.round((state.correctCount / state.answeredCount) * 100)
+        : 0;
+
+      document.getElementById("rapor-pos").textContent = `Petak ${state.currentPos} / 20`;
+      document.getElementById("rapor-score").textContent = `${state.score} Poin`;
+      document.getElementById("rapor-correct").textContent = `${state.correctCount} / ${state.answeredCount}`;
+      document.getElementById("rapor-percent").textContent = `${pct}%`;
+    }
+
+    function saveReflectionSummary() {
+      syncRaporData();
+      const r1 = document.getElementById("ref-1").value.trim() || "(Belum diisi)";
+      const r2 = document.getElementById("ref-2").value.trim() || "(Belum diisi)";
+      const r3 = document.getElementById("ref-3").value.trim() || "(Belum diisi)";
+      const r4 = document.getElementById("ref-4").value.trim() || "(Belum diisi)";
+
+      const pct = state.answeredCount > 0
+        ? Math.round((state.correctCount / state.answeredCount) * 100)
+        : 0;
+
+      const summaryText =
+`=== RAPOR & REFLEKSI ULAR TANGGA PELUANG ===
+• Posisi Terakhir   : Petak ${state.currentPos} / 20 ${state.gameFinished ? "(TUNTAS 🏆)" : ""}
+• Total Poin        : ${state.score} Poin
+• Ketepatan Jawaban : ${state.correctCount} dari ${state.answeredCount} soal benar (${pct}%)
+
+1. Konsep peluang yang paling dikuasai:
+   ${r1}
+
+2. Soal atau petak paling menantang:
+   ${r2}
+
+3. Strategi menghindari miskonsepsi peluang:
+   ${r3}
+
+4. Contoh penerapan peluang dalam kehidupan sehari-hari:
+   ${r4}`;
+
+      document.getElementById("summary-pre").textContent = summaryText;
+      document.getElementById("summary-output").classList.add("show");
+    }
+
+    function copySummaryText() {
+      const text = document.getElementById("summary-pre").textContent;
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    function resetGame() {
+      state.currentPos = 1;
+      state.prevPos = 1;
+      state.targetPos = 1;
+      state.score = 0;
+      state.answeredCount = 0;
+      state.correctCount = 0;
+      state.awaitingAnswer = false;
+      state.isRolling = false;
+      state.gameFinished = false;
+
+      document.getElementById("dice-box").textContent = "🎲";
+      document.getElementById("btn-roll-dice").disabled = false;
+      document.getElementById("dice-status-title").textContent = "Giliran Melempar Dadu";
+      document.getElementById("dice-status-desc").textContent = "Klik tombol di samping untuk melangkah di papan peluang.";
+
+      document.getElementById("quiz-badge").textContent = "Menunggu Lemparan Dadu";
+      document.getElementById("quiz-question").innerHTML = 'Tekan tombol <strong>"Lempar Dadu"</strong> untuk bergerak ke petak tujuan dan membuka tantangan soal peluang!';
+      document.getElementById("options-list").innerHTML = "";
+      document.getElementById("short-answer-area").style.display = "none";
+      document.getElementById("feedback-banner").className = "feedback-banner";
+      document.getElementById("summary-output").classList.remove("show");
+
+      document.getElementById("history-list").innerHTML = "<li>🚀 Permainan dimulai ulang di <strong>Petak 1</strong>. Ayo lempar dadu!</li>";
+
+      updateStatsUI("Siap Lempar Dadu");
+      updatePawnPosition(1);
+      switchTab("game");
+    }
+
+    // Inisialisasi saat halaman dimuat
+    window.addEventListener("DOMContentLoaded", () => {
+      buildBoard();
+      updateStatsUI("Siap Lempar Dadu");
+    });
+  </script>
+</body>
+</html>
